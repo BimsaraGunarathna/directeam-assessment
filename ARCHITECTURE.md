@@ -155,7 +155,7 @@ initialized with the backend settings emitted by the bootstrap
 |---|---|
 | `admin-user-policy.json` | One-time policy for the **initial admin** identity so it can create the Terraform role, its policy, and the state bucket. |
 | `trust-policy.json` | Trust policy — **who may assume** the Terraform role (account root; `<ACCOUNT_ID>` substituted at create time). |
-| `terraform-policy.json` | Permissions policy — **what Terraform may do** (EKS, EC2/VPC, IAM for IRSA/node roles, ELB, SQS, KMS, the scoped S3 state bucket). |
+| `terraform-policy.json` | Permissions policy — **what Terraform may do** (EKS incl. add-ons, EC2/VPC, IAM for IRSA/node + service-linked roles, KMS for cluster secret encryption, SQS, EventBridge, CloudWatch Logs, the scoped S3 state bucket). The ALB itself is created at runtime by the ALB controller's IRSA role, not this policy. |
 
 Provisioning identity flow:
 
@@ -324,7 +324,7 @@ nodes Karpenter must run; nothing is oversized by default.
 
 | Component | Version / pin |
 |---|---|
-| Terraform | `>= 1.5` (native S3 locking needs `>= 1.10`) |
+| Terraform | `>= 1.10` (native S3 backend state locking) |
 | AWS provider | `~> 5.80` |
 | Kubernetes provider | `~> 2.35` |
 | Helm provider | `~> 2.17` |

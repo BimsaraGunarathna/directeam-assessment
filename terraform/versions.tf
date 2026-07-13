@@ -1,5 +1,6 @@
 terraform {
-  required_version = ">= 1.5"
+  # >= 1.10 required for native S3 backend state locking (use_lockfile).
+  required_version = ">= 1.10"
 
   backend "s3" {}
 

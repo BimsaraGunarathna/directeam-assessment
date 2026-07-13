@@ -11,7 +11,7 @@ All operations are performed through **assumed roles** — no IAM policies are a
 | `bootstrap-admin-role-trust-policy.json` | Trust policy for the **bootstrap admin role** (allows your IAM user to assume it) |
 | `bootstrap-admin-role-policy.json` | Permissions policy for the **bootstrap admin role** (creates roles, policies, and S3 buckets) |
 | `trust-policy.json` | Trust policy for the **Terraform IAM role** (allows your account to assume it) |
-| `terraform-policy.json` | Permissions policy for the **Terraform IAM role** (what Terraform can provision) |
+| `terraform-policy.json` | Permissions policy for the **Terraform IAM role** — EKS (incl. add-ons), EC2/VPC, IAM (IRSA/node roles + service-linked roles), KMS (cluster secret encryption), SQS, EventBridge, CloudWatch Logs, and the scoped S3 state bucket |
 | `main.tf` | Terraform to create the S3 state bucket only |
 
 ## Workflow overview
@@ -27,6 +27,8 @@ Step 6 — Run ../terraform/ with S3 remote state
 ```
 
 ## Prerequisites (Step 0)
+
+**Tooling:** Terraform **≥ 1.10** (required for native S3 backend state locking, `use_lockfile`), AWS CLI v2, and `jq`.
 
 Your IAM user (or current role) needs permission to **create IAM roles and policies**. This is a one-time bootstrap requirement. In most AWS environments, you start with an admin or power-user identity that already has these permissions.
 
