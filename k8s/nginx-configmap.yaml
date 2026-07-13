@@ -1,0 +1,55 @@
+# HTML content served by nginx.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-content
+  namespace: nginx
+data:
+  blue.html: |
+    <!DOCTYPE html>
+    <html>
+      <head><title>Blue</title></head>
+      <body style="background:#1e63d0;color:#fff;font-family:sans-serif;text-align:center;padding-top:15%">
+        <h1>BLUE</h1>
+        <p>Served by nginx at /blue</p>
+      </body>
+    </html>
+  red.html: |
+    <!DOCTYPE html>
+    <html>
+      <head><title>Red</title></head>
+      <body style="background:#d0211e;color:#fff;font-family:sans-serif;text-align:center;padding-top:15%">
+        <h1>RED</h1>
+        <p>Served by nginx at /red</p>
+      </body>
+    </html>
+---
+# nginx server config implementing the /blue and /red routing.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-conf
+  namespace: nginx
+data:
+  default.conf: |
+    server {
+      listen 80;
+      server_name _;
+      root /usr/share/nginx/html;
+
+      # ALB target-group health check hits "/".
+      location = / {
+        default_type text/plain;
+        return 200 "ok - try /blue or /red\n";
+      }
+
+      location /blue {
+        default_type text/html;
+        try_files /blue.html =404;
+      }
+
+      location /red {
+        default_type text/html;
+        try_files /red.html =404;
+      }
+    }

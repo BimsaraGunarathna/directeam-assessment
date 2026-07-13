@@ -1,0 +1,17 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!terraform.tfvars
+!example.tfvars
+override.tf
+override.tf.json
+*_override.tf
+.terraformrc
+terraform.rc
+
+# Local kube/aws
+kubeconfig
+*.pem
