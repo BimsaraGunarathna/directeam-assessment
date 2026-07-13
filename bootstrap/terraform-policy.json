@@ -52,10 +52,12 @@
       "Action": [
         "eks:AssociateAccessPolicy",
         "eks:CreateAccessEntry",
+        "eks:CreateAddon",
         "eks:CreateCluster",
         "eks:CreateNodegroup",
         "eks:CreatePodIdentityAssociation",
         "eks:DeleteAccessEntry",
+        "eks:DeleteAddon",
         "eks:DeleteCluster",
         "eks:DeleteNodegroup",
         "eks:DeletePodIdentityAssociation",
@@ -65,6 +67,7 @@
         "eks:TagResource",
         "eks:UntagResource",
         "eks:UpdateAccessEntry",
+        "eks:UpdateAddon",
         "eks:UpdateClusterConfig",
         "eks:UpdateClusterVersion",
         "eks:UpdateNodegroupConfig",
@@ -89,6 +92,7 @@
         "iam:CreatePolicy",
         "iam:CreatePolicyVersion",
         "iam:CreateRole",
+        "iam:CreateServiceLinkedRole",
         "iam:DeleteInstanceProfile",
         "iam:DeleteOpenIDConnectProvider",
         "iam:DeletePolicy",
@@ -170,12 +174,38 @@
       }
     },
     {
+      "Sid": "KMSForEKSSecretsEncryption",
+      "Effect": "Allow",
+      "Action": [
+        "kms:CreateAlias",
+        "kms:CreateGrant",
+        "kms:CreateKey",
+        "kms:DeleteAlias",
+        "kms:DescribeKey",
+        "kms:EnableKeyRotation",
+        "kms:GetKeyPolicy",
+        "kms:GetKeyRotationStatus",
+        "kms:ListAliases",
+        "kms:ListResourceTags",
+        "kms:PutKeyPolicy",
+        "kms:ScheduleKeyDeletion",
+        "kms:TagResource",
+        "kms:UntagResource"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    },
+    {
       "Sid": "TerraformStateS3",
       "Effect": "Allow",
       "Action": [
         "s3:CreateBucket",
         "s3:DeleteBucket",
-        "s3:GetBucketEncryption",
+        "s3:GetEncryptionConfiguration",
         "s3:GetBucketPublicAccessBlock",
         "s3:GetBucketVersioning",
         "s3:ListBucket",

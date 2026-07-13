@@ -104,8 +104,8 @@ directeam/
 
 ## Prerequisites
 
-- Terraform ≥ 1.5, `kubectl`, `helm`, `aws` CLI, and `envsubst` (from
-  `gettext`) on `PATH`.
+- Terraform ≥ 1.10 (native S3 backend locking), `kubectl`, `helm`, `aws` CLI,
+  and `envsubst` (from `gettext`) on `PATH`.
 - AWS credentials with the permissions listed in the blocker section above,
   in **us-east-1**.
 
